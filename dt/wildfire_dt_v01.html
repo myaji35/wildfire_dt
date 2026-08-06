@@ -21,7 +21,7 @@ button,select,input{font:inherit;color:inherit}button,select{border:1px solid #2
 .layer-controls{position:absolute;z-index:10;left:12px;bottom:12px;display:flex;gap:7px;padding:6px 9px;border:1px solid #2a6a4a;background:rgba(3,8,6,.92);font:10px ui-monospace,Menlo,monospace;color:#9ed3ad;pointer-events:auto}.layer-controls label{display:flex;gap:3px;align-items:center;white-space:nowrap}.layer-controls input{accent-color:#3fb98f}.final-card{display:none;position:absolute;z-index:12;left:50%;top:50%;width:min(420px,78%);transform:translate(-50%,-50%);padding:1.1rem 1.25rem;border:1px solid #78dca8;background:rgba(3,12,8,.96);box-shadow:0 0 36px rgba(63,185,143,.28);font:12px/1.65 ui-monospace,Menlo,monospace;color:#bfe8cd}.final-card.show{display:block}.final-card h2{margin:0 0 .7rem;color:#d9ffe7;font-size:1.05rem}.final-grid{display:grid;grid-template-columns:1fr auto;gap:.18rem 1rem}.final-grid b{color:#fff;text-align:right}.final-close{float:right;padding:.15rem .45rem}
 #cockpitHud{display:none;position:absolute;inset:0;z-index:3;pointer-events:none;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}.cp{position:relative;border:1px solid rgba(83,151,190,.55);padding:.55rem;color:#bdeaff;text-shadow:0 1px 2px #000}.cp:nth-child(odd){border-left:0}.cp:nth-child(-n+2){border-top:0}.cp-head{display:flex;justify-content:space-between}.cp-foot{position:absolute;left:.55rem;right:.55rem;bottom:.55rem;display:flex;justify-content:space-between;color:#91a9b8}.cp-ret{position:absolute;left:50%;top:50%;width:22px;height:22px;transform:translate(-50%,-50%);border:1px solid rgba(120,210,240,.45);border-radius:50%}.cp-ret:before,.cp-ret:after{content:"";position:absolute;background:rgba(120,210,240,.45)}.cp-ret:before{width:32px;height:1px;left:-6px;top:10px}.cp-ret:after{height:32px;width:1px;left:10px;top:-6px}
 #tacmap{display:none;position:absolute;inset:0;z-index:7;width:100%;height:100%;touch-action:none;cursor:crosshair;background:#050a08}.tac-mode .panel{font-family:ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.055em;background:rgba(5,10,8,.97);border-color:#1c4432}.tac-mode .agent-card{border-radius:0;background:#07100c;border-color:#2a6a4a;color:#8bcaa6}.tac-mode h2{color:#78c89b}.tac-coa strong{color:#ffbb55!important}
-.sitrep{font-size:.69rem;line-height:1.25}.sitrep-section{padding:.38rem 0 .48rem;border-bottom:1px solid #1c4432}.sitrep-section:last-child{border-bottom:0}.sitrep-title{margin:0 0 .35rem;color:#83d5a3;font-size:.78rem;letter-spacing:.1em}.sitrep-sub{margin:.28rem 0 .18rem;color:#5f9472;font-size:.62rem}.sitrep-row{display:grid;grid-template-columns:minmax(5.4rem,1fr) auto;gap:.45rem;align-items:center;min-height:1.18rem;color:#8bcaa6}.sitrep-row span:last-child,.sitrep-row b{text-align:right;color:#d9ffe7;white-space:nowrap}.sitrep-row.major b{font-size:1rem;color:#f0fff5}.sitrep-row.alert{color:#ff7b70;background:rgba(130,20,20,.22)}.sitrep-row.alert span:last-child,.sitrep-row.alert b{color:#ff7b70}.sitrep-row.flash{animation:sitrep-alert 1s steps(2,end) infinite}.sitrep-bar{display:grid;grid-template-columns:5.4rem 1fr 1.6rem;gap:.35rem;align-items:center;margin:.2rem 0;color:#8bcaa6}.sitrep-bar .bar{height:6px}.sitrep-bar b{text-align:right;color:#d9ffe7}.sitrep-bar.spray i{background:#e08032}.sitrep-bar.water i{background:#4a9fd8}.sitrep-bar.return i{background:#45bfb0}.sitrep-bar.line i{background:#77838a}.sitrep-bar.charge i{background:#e0c23c}.sitrep-detail{margin-top:.45rem;padding:.5rem;border:1px solid #478866;background:#07100c}.sitrep-detail h3{margin:0 0 .4rem;color:#d9ffe7;font-size:.82rem}.detail-grid{display:grid;grid-template-columns:1fr auto;gap:.2rem .45rem}.detail-meter{height:6px;margin:.25rem 0;background:#17232c}.detail-meter i{display:block;height:100%;background:#3fb98f}.sitrep-hint{color:#527c61;font-size:.6rem;margin-top:.35rem}@keyframes sitrep-alert{50%{opacity:.42}}
+.sitrep{font-size:.67rem;line-height:1.18}.sitrep-section{padding:.24rem 0 .3rem;border-bottom:1px solid #1c4432}.sitrep-section:last-child{border-bottom:0}.sitrep-title{margin:0 0 .22rem;color:#83d5a3;font-size:.75rem;letter-spacing:.08em;cursor:pointer;user-select:none}.sitrep-title::before{content:'▾';display:inline-block;width:1.05em;color:#b4e6c5}.sitrep-section.is-collapsed>.sitrep-title::before{content:'▸'}.sitrep-section.is-collapsed>:not(.sitrep-title){display:none}.sitrep-title:focus-visible{outline:1px solid #4a9fd8;outline-offset:2px}.sitrep-sub{margin:.18rem 0 .1rem;color:#5f9472;font-size:.6rem}.sitrep-row{display:grid;grid-template-columns:minmax(5.4rem,1fr) auto;gap:.38rem;align-items:center;min-height:1.02rem;color:#8bcaa6}.sitrep-row span:last-child,.sitrep-row b{text-align:right;color:#d9ffe7;white-space:nowrap}.sitrep-row.major b{font-size:.92rem;color:#f0fff5}.sitrep-row.alert{color:#ff7b70;background:rgba(130,20,20,.22)}.sitrep-row.alert span:last-child,.sitrep-row.alert b{color:#ff7b70}.sitrep-row.flash{animation:sitrep-alert 1s steps(2,end) infinite}.sitrep-bar{display:grid;grid-template-columns:5.4rem 1fr 1.6rem;gap:.3rem;align-items:center;margin:.12rem 0;color:#8bcaa6}.sitrep-bar .bar{height:5px}.sitrep-bar b{text-align:right;color:#d9ffe7}.sitrep-bar.spray i{background:#e08032}.sitrep-bar.water i{background:#4a9fd8}.sitrep-bar.return i{background:#45bfb0}.sitrep-bar.line i{background:#77838a}.sitrep-bar.charge i{background:#e0c23c}.sitrep-detail{margin-top:.32rem;padding:.4rem;border:1px solid #478866;background:#07100c}.sitrep-detail h3{margin:0 0 .3rem;color:#d9ffe7;font-size:.78rem}.detail-grid{display:grid;grid-template-columns:1fr auto;gap:.15rem .4rem}.detail-meter{height:5px;margin:.18rem 0;background:#17232c}.detail-meter i{display:block;height:100%;background:#3fb98f}.sitrep-hint{color:#527c61;font-size:.58rem;margin-top:.22rem}@keyframes sitrep-alert{50%{opacity:.42}}
 .sitrep-row.warn b{color:#f0c040}.sitrep-row.firewx-good b{color:#3fb98f}.sitrep-row.firewx-watch b{color:#e0c23c}.sitrep-row.firewx-alert b{color:#e08832}.sitrep-row.firewx-danger b{color:#ff5c5c}.sitrep-row.firewx-danger{animation:sitrep-alert 1.2s steps(2,end) infinite}
 .legend{position:absolute;left:.7rem;bottom:.7rem;z-index:2;background:rgba(8,12,17,.75);padding:.45rem .6rem;border:1px solid #1d2b38;color:#8ea3b2;font-size:.69rem}.toast{position:absolute;top:1rem;left:50%;z-index:8;transform:translateX(-50%);padding:.6rem 1rem;border:1px solid #805c25;background:rgba(60,39,10,.94);color:#ffd187;border-radius:5px;opacity:0;transition:opacity .2s;pointer-events:none}.toast.show{opacity:1}
 .meteo-warn{color:#ffd166!important}.meteo-danger{color:#ff6b61!important;background:rgba(130,20,20,.2)}.firewx-good{color:#78dca8!important}.firewx-watch{color:#ffd166!important}.firewx-alert{color:#ff9f43!important}.firewx-danger{color:#ff6259!important}.rain-badge{color:#8ed8ff!important}.rain-overlay{position:absolute;z-index:6;inset:24px 0 0;pointer-events:none;opacity:0;transition:opacity .35s;background:repeating-linear-gradient(112deg,transparent 0,transparent 22px,rgba(145,205,235,.08) 23px,transparent 25px);animation:rain-drift .55s linear infinite}.rain-overlay.show{opacity:.42}@keyframes rain-drift{to{background-position:-26px 42px}}
@@ -67,6 +67,38 @@ const ASSETS={
 const $=s=>document.querySelector(s), clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const lerp=(a,b,t)=>a+(b-a)*t, smooth=t=>t*t*(3-2*t);
 const clockText=s=>`${String(Math.floor(s/3600)).padStart(2,'0')}:${String(Math.floor(s/60)%60).padStart(2,'0')}:${String(Math.floor(s)%60).padStart(2,'0')}`;
+
+// SITREP DOM은 시뮬레이션 갱신 때 교체되므로 접힘 상태는 DOM 밖에서 보관한다.
+const collapsedSections=window.collapsedSections=new Set(['RESCUE','COMMS','METEO','ORBAT','THROUGHPUT']);
+function applySitrepCollapseState(){
+  document.querySelectorAll('#tacOrbat .sitrep-section').forEach(section=>{
+    const title=section.querySelector(':scope > .sitrep-title');
+    if(!title)return;
+    const key=section.dataset.key||title.textContent.match(/▮\s*([A-Z]+)/)?.[1];
+    if(!key)return;
+    section.dataset.key=key;
+    const collapsed=collapsedSections.has(key);
+    section.classList.toggle('is-collapsed',collapsed);
+    title.setAttribute('role','button');
+    title.setAttribute('tabindex','0');
+    title.setAttribute('aria-expanded',String(!collapsed));
+  });
+}
+const sitrepRoot=$('#tacOrbat');
+sitrepRoot.addEventListener('click',event=>{
+  const title=event.target.closest('.sitrep-title');
+  if(!title||!sitrepRoot.contains(title))return;
+  const key=title.closest('.sitrep-section')?.dataset.key;
+  if(!key)return;
+  collapsedSections.has(key)?collapsedSections.delete(key):collapsedSections.add(key);
+  applySitrepCollapseState();
+});
+sitrepRoot.addEventListener('keydown',event=>{
+  if(!event.target.matches('.sitrep-title')||!['Enter',' '].includes(event.key))return;
+  event.preventDefault();
+  event.target.click();
+});
+new MutationObserver(applySitrepCollapseState).observe(sitrepRoot,{childList:true,subtree:true});
 
 /* ══════════════════════════════════════════════════════════════
    고정 시드 value noise / fBm 지형
