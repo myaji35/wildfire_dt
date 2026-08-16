@@ -1,2 +1,5 @@
 dt-*.png
 .playwright-mcp/
+._*
+.DS_Store
+.serena/
