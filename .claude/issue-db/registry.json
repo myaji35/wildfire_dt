@@ -79,7 +79,7 @@
       "title": "FPV 8대 증편 및 초기 진화 투입 국면 신설",
       "type": "FEATURE",
       "priority": "P1",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "repo": "0039_dron",
       "target": "dt/wildfire_dt_v01.html",
       "problem": "droneStep() fpv 분기의 quota=simTime>=3000?...:0 으로 t<3000 쿼터 0. 발화부터 첫 카고 살포까지 살포 자산 0. Opus 브라우저 실측: 트레일러 전개 t=580, 첫 카고 살포 t=751 → 공백 751초(12분31초). phases의 [210,'카고 투입']은 표시 라벨일 뿐 실제 게이트 아님. FPV는 EXPENDED 후 복귀 불가라 현행 6대로 초기 4대 투입 시 잔불 가용 2 < 소요 4.",
@@ -87,21 +87,23 @@
       "acceptance": "1) t=90에 F-01~04 발진, t=300 이전 4대 EXPENDED, 타격 화점 intensity 0.35 감소 2) 첫 카고 SPRAYING 이전 구간에 fpvCommitted 0→4 변화(현행 0 고정) 3) F-01 표적이 targetList[0].seg 소속 4) t=3000 COA A시 fpvExpended 4→8, B시 4→6 5) t=3000 직후 열점 ✓ 0개에서 F-05 타격마다 1개씩 증가 6) 리셋시 0 복원, 스크러빙 왕복 정합, 콘솔 에러 0",
       "sizing": "초기 화선 72점/segments(6)=12세그, 풍하 강세호 12x1/3=4대. 잔불 열점 slice(0,4)=4대. 합 8대. 검증: 6대면 6-4=2<4 부족, 8대면 8-4=4 충족.",
       "origin": "대표님 지시 2026-08-19 — Fable 도출 FPV-001",
-      "started": "2026-08-19"
+      "started": "2026-08-19",
+      "completed": "2026-08-19"
     },
     {
       "id": "ISS-007",
       "title": "FPV 증편분 SITREP·종료카드 표기 정합",
       "type": "FEATURE",
       "priority": "P2",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "repo": "0039_dron",
       "target": "dt/wildfire_dt_v01.html",
       "problem": "ORBAT 행이 '소모성 FPV 6 [대기 6]' 하드코딩(현행에도 소진 후 대기6 고정인 기존 결함). 투입/소진 행이 총계만 표시해 초기/잔불 미구분. finalCard '기체 손실 FPV 2(소모 예정분)' 고정.",
       "proposal": "새 전역 상태 없이 드론 상태 파생값으로 표기만 교체. ORBAT 8 [대기 8-fpvCommitted] 동적화, 투입/소진을 '초기 a/4 · 잔불 b/4' 형식, finalCard 기체손실을 실 fpvExpended로.",
       "acceptance": "1) t=500에 ORBAT '8 [대기 4]', 투입/소진 '초기 4/4 · 잔불 0/4' 2) 잔불 F-05 타격마다 잔불칸 1/4→4/4 증가, 초기칸 4/4 고정 3) 종료카드 기체손실 COA A=8 / B=6 4) t=100↔t=3200 스크러빙 왕복 시 세 표기 정합",
       "origin": "대표님 지시 2026-08-19 — Fable 도출 FPV-002",
-      "started": "2026-08-19"
+      "started": "2026-08-19",
+      "completed": "2026-08-19"
     }
   ],
   "rejected": [
