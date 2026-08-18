@@ -1,0 +1,20 @@
+{
+  "project": "0039_dron",
+  "updated": "2026-08-18",
+  "issues": [
+    {
+      "id": "ISS-001",
+      "title": "표적 생성 엔진(FIRE-GOSPEL/LAVENDER/WINDOW) 산불판 탑재",
+      "type": "FEATURE",
+      "priority": "P1",
+      "status": "IN_PROGRESS",
+      "repo": "0039_dron",
+      "target": "dt/wildfire_dt_v01.html",
+      "spec": "dt/SPEC_TARGETING.md",
+      "summary": "IDF Gospel(구조물)/Lavender(개체 스코어링)/Where's Daddy(타이밍) 3단 표적생성 구조를 산불 진화에 이식. 구조물 위험도·화선 세그먼트 확산기여도·살포 최적창을 자동 산출하여 우선 타격 목록을 생성한다.",
+      "origin": "대표님 지시 2026-08-18",
+      "notes": "기존 agentResponse() 이벤트-응대 계층 위에 얹되, 비가역 판단 상신 원칙은 유지",
+      "started": "2026-08-18"
+    }
+  ]
+}
