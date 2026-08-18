@@ -7,14 +7,84 @@
       "title": "표적 생성 엔진(FIRE-GOSPEL/LAVENDER/WINDOW) 산불판 탑재",
       "type": "FEATURE",
       "priority": "P1",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "repo": "0039_dron",
       "target": "dt/wildfire_dt_v01.html",
       "spec": "dt/SPEC_TARGETING.md",
       "summary": "IDF Gospel(구조물)/Lavender(개체 스코어링)/Where's Daddy(타이밍) 3단 표적생성 구조를 산불 진화에 이식. 구조물 위험도·화선 세그먼트 확산기여도·살포 최적창을 자동 산출하여 우선 타격 목록을 생성한다.",
       "origin": "대표님 지시 2026-08-18",
       "notes": "기존 agentResponse() 이벤트-응대 계층 위에 얹되, 비가역 판단 상신 원칙은 유지",
-      "started": "2026-08-18"
+      "started": "2026-08-18",
+      "completed": "2026-08-18"
+    },
+    {
+      "id": "ISS-002",
+      "title": "cpo 스킬 Fable 예시 프롬프트에 SendMessage 회신 지시 삽입",
+      "type": "FIX_BUG",
+      "priority": "P0",
+      "status": "DONE",
+      "repo": "global",
+      "target": "~/.claude/skills/cpo/skill.md",
+      "problem": "skill.md 55~58행 Agent() 예시에 SendMessage 지시가 0건. CLAUDE.md 규칙 3(실측 7/7 유실, 예외 0건)과 정면 불일치. 예시를 그대로 복사하면 Fable 산출물이 통째로 유실된다.",
+      "acceptance": "예시 프롬프트를 수정 없이 그대로 복사해 Fable을 스폰했을 때 부모가 산출물 전문을 수신한다.",
+      "origin": "Fable 도출 2026-08-18 — FBL-003",
+      "notes": "hook 결함(dispatch-ready가 repo 무시) 주의 — 이 이슈는 전역 스킬 대상이므로 타 프로젝트 세션에서 자동 디스패치되면 거부할 것",
+      "completed": "2026-08-18",
+      "verified": "Opus 직접 검증 — 백업 diff 대조(순수 추가 10행, 의도한 교체 2행 외 삭제 0), 수용기준 역적용 6/6 합격"
+    },
+    {
+      "id": "ISS-003",
+      "title": "Fable 발동 조건에 방향제시-이슈지정 구분 분기 추가",
+      "type": "DOC",
+      "priority": "P0",
+      "status": "DONE",
+      "repo": "global",
+      "target": "~/.claude/skills/cpo/skill.md",
+      "problem": "skill.md 62~65행 발동조건 3분기에 '대표님이 비유·방향만 제시한 경우'가 없어 Opus가 스킵으로 자기분류했다. 2026-08-18 실사고: '라벤더/가스펠 같은 역할' 요청을 방향확정으로 분류해 Fable 미실행. [생략] 라벨이 위반을 가렸다.",
+      "acceptance": "registry에 없는 대상을 자연어·비유로 요청하면 [생략] 라벨이 출력되지 않고 Fable이 실제 스폰된다. 반대로 'ISS-001 구현해'에는 [생략]이 출력된다.",
+      "origin": "Fable 도출 2026-08-18 — FBL-002",
+      "notes": "hook 결함(dispatch-ready가 repo 무시) 주의 — 이 이슈는 전역 스킬 대상이므로 타 프로젝트 세션에서 자동 디스패치되면 거부할 것",
+      "completed": "2026-08-18",
+      "verified": "Opus 직접 검증 — 백업 diff 대조(순수 추가 10행, 의도한 교체 2행 외 삭제 0), 수용기준 역적용 6/6 합격"
+    },
+    {
+      "id": "ISS-004",
+      "title": "이슈 수용기준 작성 규격 명문화 — 관찰 가능형 강제",
+      "type": "DOC",
+      "priority": "P0",
+      "status": "DONE",
+      "repo": "global",
+      "target": "~/.claude/skills/cpo/skill.md",
+      "problem": "skill.md 58행 '수용기준 포함'이 규격 없이 방치돼 SPEC_TARGETING.md 8장에서 관찰형(2·4번)과 구현형(6번)이 혼재. 구현형 6번이 매체승격 결함 검출에 실패한 항목이다.",
+      "acceptance": "Fable 산출물 수용기준 전수검사 시 '추가한다/구현한다/적용한다'로 끝나는 항목 0건, 각 이슈에 값 변화를 관찰하는 항목 1건 이상.",
+      "origin": "Fable 도출 2026-08-18 — FBL-001",
+      "notes": "hook 결함(dispatch-ready가 repo 무시) 주의 — 이 이슈는 전역 스킬 대상이므로 타 프로젝트 세션에서 자동 디스패치되면 거부할 것",
+      "completed": "2026-08-18",
+      "verified": "Opus 직접 검증 — 백업 diff 대조(순수 추가 10행, 의도한 교체 2행 외 삭제 0), 수용기준 역적용 6/6 합격"
+    },
+    {
+      "id": "ISS-005",
+      "title": "[보류] registry.json 스키마를 cpo 스킬에 명시",
+      "type": "DOC",
+      "priority": "P2",
+      "status": "DEFERRED",
+      "repo": "global",
+      "target": "~/.claude/skills/cpo/skill.md",
+      "problem": "skill.md 58행이 '이슈DB에 등록'만 말하고 필드를 열거하지 않는다. 신규 프로젝트(이슈 0건)에서 모방 대상이 없다.",
+      "notes": "보류 사유: issue-registry 스킬과 내용 중복 위험. 표를 복제하면 정본이 갈라진다. ISS-002~004 적용 후 신규 프로젝트에서 실제 필드 누락이 관찰되면 그때 참조 1행만 추가한다.",
+      "origin": "Fable 도출 2026-08-18 — FBL-004"
+    }
+  ],
+  "rejected": [
+    {
+      "id": "FBL-005",
+      "title": "도메인 컨텍스트 소스 탐색 규칙",
+      "reason": "해결 주체가 스킬이 아니다. 읽을 파일 지정은 호출자 책임이며 이번 스폰에서 부모가 4개 파일을 지정해 정상 작동했다. 스킬에 '알아서 찾아라'를 넣으면 지정이 있을 때도 탐색이 돌아 토큰만 는다."
+    },
+    {
+      "id": "FBL-006",
+      "title": "Fable 산출물 독립 검수 0.5단계 신설",
+      "reason": "이번 사고 인과는 'Fable이 나쁜 이슈를 냈다'가 아니라 'Fable이 아예 실행되지 않았다'. 실행되지 않은 단계 뒤에 검수를 붙여도 아무것도 잡히지 않는다. 실제 결함은 기존 4단계 검수가 이미 커밋 전에 차단했다(git log -S fireDist = 커밋 1건). Karpathy #2 위반."
     }
   ]
 }
